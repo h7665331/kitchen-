@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>إيه في التلاجة | What's in the Fridge</title>
+<meta name="description" content="وصفات مصرية مشروحة بالتفصيل، دروس طبخ للمبتدئات، ومنتقي مكونات يقولك تطبخي إيه من اللي في تلاجتك.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Amiri:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧊</text></svg>">
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="#top">🧊 <span data-i18n="siteName">إيه في التلاجة</span></a>
+    <nav class="nav-links">
+      <a href="#lessons" data-i18n="navLessons">تعليم الطبخ</a>
+      <a href="#recipes" data-i18n="navRecipes">الوصفات</a>
+      <a href="#fridge" data-i18n="navFridge">تلاجتي</a>
+      <a href="#tools" data-i18n="navTools">أدوات المطبخ</a>
+    </nav>
+    <div class="nav-actions">
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button data-lang="ar" class="active">عربي</button>
+        <button data-lang="en">EN</button>
+        <button data-lang="fr">FR</button>
+      </div>
+      <button id="darkToggle" class="icon-btn" aria-label="Dark mode">🌙</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="floaters" aria-hidden="true">
+      <span class="floater f1">🍅</span><span class="floater f2">🥚</span><span class="floater f3">🧀</span>
+      <span class="floater f4">🥕</span><span class="floater f5">🍋</span><span class="floater f6">🌿</span>
+      <span class="floater f7">🧄</span><span class="floater f8">🍯</span>
+    </div>
+    <div class="wrap hero-in">
+      <div class="hero-text reveal">
+        <h1 data-i18n="heroTitle">عندك إيه في التلاجة؟</h1>
+        <p data-i18n="heroSub"></p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="#fridge" data-i18n="heroCta">افتحي التلاجة</a>
+          <a class="btn btn-ghost" href="#recipes" data-i18n="heroCta2">اتفرجي على الوصفات</a>
+        </div>
+        <div class="stats">
+          <div class="stat"><strong class="counter" data-count="33">0</strong><span data-i18n="statRecipes"></span></div>
+          <div class="stat"><strong class="counter" data-count="8">0</strong><span data-i18n="statLessons"></span></div>
+          <div class="stat"><strong class="counter" data-count="33">0</strong><span data-i18n="statIngredients"></span></div>
+        </div>
+      </div>
+      <div class="hero-img reveal">
+        <img id="heroImg" alt="مطبخ دافئ" loading="eager">
+        <div class="hero-badge">👩‍🍳 <span data-i18n="chatTitle">الشيف سُكّرة</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marqueeTrack"></div></div>
+
+  <!-- Lessons -->
+  <section id="lessons" class="section">
+    <div class="wrap">
+      <h2 class="section-title reveal" data-i18n="lessonsTitle"></h2>
+      <p class="section-sub reveal" data-i18n="lessonsSub"></p>
+      <div class="grid lessons-grid" id="lessonsGrid"></div>
+    </div>
+  </section>
+
+  <!-- Recipes -->
+  <section id="recipes" class="section alt">
+    <div class="wrap">
+      <h2 class="section-title reveal" data-i18n="recipesTitle"></h2>
+      <p class="section-sub reveal" data-i18n="recipesSub"></p>
+      <div class="recipes-controls reveal">
+        <input type="search" id="searchInput" class="search-input">
+        <label class="fav-toggle"><input type="checkbox" id="favOnly"> <span data-i18n="favoritesOnly"></span></label>
+      </div>
+      <div class="chips reveal" id="categoryChips"></div>
+      <div class="grid recipes-grid" id="recipesGrid"></div>
+    </div>
+  </section>
+
+  <!-- Fridge -->
+  <section id="fridge" class="section">
+    <div class="wrap">
+      <h2 class="section-title reveal" data-i18n="fridgeTitle"></h2>
+      <p class="section-sub reveal" data-i18n="fridgeSub"></p>
+      <div id="fridgeGroups"></div>
+      <div class="fridge-controls reveal">
+        <label class="fav-toggle"><input type="checkbox" id="haveAllToggle"> <span data-i18n="haveAllToggle"></span></label>
+        <button class="btn btn-small btn-ghost" id="clearSelection" data-i18n="clearSelection"></button>
+      </div>
+      <p class="fridge-empty" id="fridgeEmpty" data-i18n="fridgeEmpty"></p>
+      <div class="grid recipes-grid" id="fridgeResults"></div>
+    </div>
+  </section>
+
+  <!-- Tools -->
+  <section id="tools" class="section alt">
+    <div class="wrap">
+      <h2 class="section-title reveal" data-i18n="toolsTitle"></h2>
+      <div class="grid tools-grid">
+        <div class="tool-card reveal">
+          <h3>⚖️ <span data-i18n="converterTitle"></span></h3>
+          <p data-i18n="converterHint"></p>
+          <label><span data-i18n="itemLabel"></span><select id="convItem"></select></label>
+          <label><span data-i18n="amountLabel"></span><input type="number" id="convAmount" value="250" min="0" step="any"></label>
+          <label><span data-i18n="fromLabel"></span>
+            <select id="convFrom">
+              <option value="g" data-i18n="gram"></option>
+              <option value="cup" data-i18n="cup"></option>
+              <option value="tbsp" data-i18n="tbsp"></option>
+              <option value="tsp" data-i18n="tsp"></option>
+            </select>
+          </label>
+          <div class="conv-result" id="convResult"></div>
+        </div>
+        <div class="tool-card reveal">
+          <h3>⏲️ <span data-i18n="timerTitle"></span></h3>
+          <div class="timer-display" id="timerDisplay">00:00</div>
+          <div class="timer-inputs">
+            <label><span data-i18n="minutesLabel"></span><input type="number" id="timerMin" value="10" min="0" max="999"></label>
+            <label><span data-i18n="secondsLabel"></span><input type="number" id="timerSec" value="0" min="0" max="59"></label>
+          </div>
+          <div class="timer-btns">
+            <button class="btn btn-primary btn-small" id="timerStart" data-i18n="timerStart"></button>
+            <button class="btn btn-ghost btn-small" id="timerPause" data-i18n="timerPause"></button>
+            <button class="btn btn-ghost btn-small" id="timerReset" data-i18n="timerReset"></button>
+          </div>
+        </div>
+        <div class="tool-card reveal">
+          <h3>💡 <span data-i18n="tipTitle"></span></h3>
+          <p class="daily-tip" id="dailyTip"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <p>🧊 <strong data-i18n="siteName"></strong></p>
+    <p data-i18n="footerText"></p>
+  </div>
+</footer>
+
+<!-- Recipe modal -->
+<div class="modal-overlay" id="recipeModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true">
+    <button class="modal-close" data-close aria-label="Close">✕</button>
+    <div id="recipeModalBody"></div>
+  </div>
+</div>
+
+<!-- Lesson modal -->
+<div class="modal-overlay" id="lessonModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true">
+    <button class="modal-close" data-close aria-label="Close">✕</button>
+    <div id="lessonModalBody"></div>
+  </div>
+</div>
+
+<!-- Chat -->
+<button class="chat-fab" id="chatFab" aria-label="Chat">👩‍🍳</button>
+<div class="chat-panel" id="chatPanel" hidden>
+  <div class="chat-head">
+    <div>
+      <strong data-i18n="chatTitle"></strong>
+      <small data-i18n="chatSub"></small>
+    </div>
+    <button class="modal-close static" id="chatClose" aria-label="Close">✕</button>
+  </div>
+  <div class="chat-msgs" id="chatMsgs"></div>
+  <div class="chat-quick" id="chatQuick"></div>
+  <form class="chat-form" id="chatForm">
+    <input type="text" id="chatInput" autocomplete="off" maxlength="2000">
+    <button type="submit" class="btn btn-primary btn-small" data-i18n="chatSend"></button>
+  </form>
+</div>
+
+<script src="data.js"></script>
+<script src="lib/matching.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,1 @@
+{"description":"إيه في التلاجة — Arabic cooking website with AI chef chat, ready for GitHub + Vercel","engines":{"node":">=18"},"name":"whats-in-the-fridge","private":true,"scripts":{"dev":"python3 -m http.server 8000","test":"node --test tests/matching.test.js tests/chat.test.js"},"version":"1.0.0"}
